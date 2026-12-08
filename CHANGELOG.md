@@ -2,6 +2,17 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## v0.16.8 - 2026-12-08
+#### Bug Fixes
+- (**ci**) keep the release notes format in cliff.toml - (532dca8) - Billie
+- (**ci**) generate the release changelog with git-cliff-action v4 - (db29520) - Billie
+#### Continuous Integration
+- restore the release cache import in the docker build - (3d828ec) - Billie
+- drop the stale docker build cache import - (dbc968c) - Billie
+- pin every action to a commit SHA - (212789f) - Billie
+
+- - -
+
 ## v0.16.7 - 2026-09-14
 #### Bug Fixes
 - (**ci**) pin Homebrew/actions/setup-homebrew to main SHA - (a9eefe0) - Billie
