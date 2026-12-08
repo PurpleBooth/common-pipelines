@@ -59,10 +59,11 @@ jobs:
       with:
         ref: v${{  needs.release.outputs.current_version }}
         fetch-depth: 0
-    - uses: PurpleBooth/changelog-action@619c4b782e4d2791e527361acdad0539b4e500d3 # v0.3.4
+    - uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
       name: Generate the changelog
       with:
-        args: -v v${{ needs.release.outputs.previous_version }}..v${{ needs.release.outputs.current_version }}
+        config: cliff.toml
+        args: v${{ needs.release.outputs.previous_version }}..v${{ needs.release.outputs.current_version }} -o CHANGELOG.md
     - env:
         GITHUB_TOKEN: ${{ github.token }}
       name: Generate the github release
