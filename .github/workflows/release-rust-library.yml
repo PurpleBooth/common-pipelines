@@ -24,7 +24,7 @@ jobs:
       with:
         ref: v${{ inputs.current_version }}
         fetch-depth: 0
-    - uses: dtolnay/rust-toolchain@master
+    - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
       name: Install rust stable
       with:
         toolchain: stable
@@ -43,7 +43,7 @@ jobs:
       with:
         ref: v${{ inputs.current_version }}
         fetch-depth: 0
-    - uses: cargo-bins/cargo-binstall@main
+    - uses: cargo-bins/cargo-binstall@4d49f1d1ac88532b821c23d8f99c7ead3753d536 # v1.29.0
       name: Install cargo binstall
     - shell: bash
       run: cargo binstall --no-confirm --locked cocogitto

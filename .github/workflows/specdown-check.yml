@@ -64,7 +64,7 @@ jobs:
     - uses: specdown/setup-specdown-action@3479a13e83a0f2f3adacfd09d88ad6d660e01aee # v0.2.32
       if: runner.os != 'Windows' || ( runner.os == 'Windows' && inputs.run_on_windows == true )
       name: Download Specdown
-    - uses: dtolnay/rust-toolchain@stable
+    - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
       name: Setup the stable rust toolchain
       if: runner.os != 'Windows' || ( runner.os == 'Windows' && inputs.run_on_windows == true )
       with:
