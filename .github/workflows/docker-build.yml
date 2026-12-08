@@ -45,12 +45,6 @@ jobs:
           push: false
           pull: true
           platforms: ${{ inputs.platforms }}
-          cache-from: type=registry,ref=${{ steps.docker.outputs.repository }}:cache
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           annotations: ${{ steps.meta.outputs.annotations }}
-      - name: Upload artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: docker-image-cache
-          path: /tmp/docker-image-cache.tar
