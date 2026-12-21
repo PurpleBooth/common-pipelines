@@ -1,0 +1,45 @@
+on:
+  push:
+    branches:
+    - '*'
+  pull_request:
+  workflow_dispatch:
+  merge_group:
+  workflow_call:
+
+jobs:
+  test-action:
+    name: Test install-cocogitto (${{ matrix.version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version:
+        - latest
+        - "6.5.0"
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      name: Checkout the repository
+    - name: Install cocogitto through the action
+      id: install
+      uses: ./.github/actions/install-cocogitto
+      with:
+        version: ${{ matrix.version }}
+    - name: Verify cog is on the path
+      run: command -v cog
+      shell: bash
+    - name: Verify cog runs
+      run: cog --version
+      shell: bash
+    - name: Verify the installed version matches the action output
+      env:
+        EXPECTED: ${{ steps.install.outputs.version }}
+      run: |
+        ACTUAL="$( cog --version )"
+        echo "cog --version: $ACTUAL"
+        case "$ACTUAL" in
+          *"$EXPECTED"*) echo "OK: output contains the action's version ($EXPECTED)" ;;
+          *) echo "Version mismatch: 'cog --version' ($ACTUAL) does not contain the action's version output ($EXPECTED)" >&2
+             exit 1 ;;
+        esac
+      shell: bash
