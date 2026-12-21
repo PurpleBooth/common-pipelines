@@ -2,6 +2,14 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## v0.16.9 - 2026-12-21
+#### Bug Fixes
+- (**ci**) apply the pipeline review fixes - (41bdeae) - Billie
+#### Tests
+- (**ci**) add the self-test harness for composite actions - (75eeafa) - Billie
+
+- - -
+
 ## v0.16.8 - 2026-12-08
 #### Bug Fixes
 - (**ci**) keep the release notes format in cliff.toml - (532dca8) - Billie
