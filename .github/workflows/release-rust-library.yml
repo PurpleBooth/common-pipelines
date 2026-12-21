@@ -19,7 +19,7 @@ jobs:
   release-crate:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       name: Checkout the repository
       with:
         ref: v${{ inputs.current_version }}
@@ -31,14 +31,12 @@ jobs:
     - env:
         CARGO_TOKEN: ${{ secrets.cargo_token }}
       name: Publish to cargo
-      run: |
-        cargo login "$CARGO_TOKEN"
-        cargo publish
+      run: cargo publish --token "$CARGO_TOKEN"
 
   github-release:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       name: Checkout the repository
       with:
         ref: v${{ inputs.current_version }}
@@ -54,7 +52,7 @@ jobs:
     - env:
         GITHUB_TOKEN: ${{ github.token }}
       id: create_release
-      name: Create gitub release
+      name: Create github release
       uses: ncipollo/release-action@440c8c1cb0ed28b9f43e4d1d670870f059653174 # v1.16.0
       with:
         allowUpdates: true

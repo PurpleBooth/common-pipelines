@@ -41,12 +41,14 @@ jobs:
       id: set-up-homebrew
       if: runner.os != 'Windows'
       uses: Homebrew/actions/setup-homebrew@082c94ee19e776205cfa8e43802917d1425e2fe7 # main
-    - uses: taiki-e/install-action@cargo-binstall
+    - uses: taiki-e/install-action@83254c543806f3224380bf1001d6fac8feaf2d0b # v2
       name: Install cargo binstall
+      with:
+        tool: cargo-binstall
     - run: ${{ matrix.pre_script }}
       name: Install dependencies
       if: (runner.os != 'Windows' || ( runner.os == 'Windows' && inputs.run_on_windows == true )) && matrix.pre_script != ''
-    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       name: Checkout the repository
       if: runner.os != 'Windows' || ( runner.os == 'Windows' && inputs.run_on_windows == true )
     - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
@@ -78,7 +80,7 @@ jobs:
         ren C:\Windows\System32\bash.exe wsl-bash.exe
     - run: cargo binstall --no-confirm just
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GITHUB_TOKEN: ${{ github.token }}
     - run: |
         if [ -f "Makefile" ]; then
           make specdown

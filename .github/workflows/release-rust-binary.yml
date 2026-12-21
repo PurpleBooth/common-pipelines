@@ -10,7 +10,7 @@ on:
         type: string
         required: true
       run_on_windows:
-        description: Enable buiding windows binary
+        description: Enable building windows binary
         default: true
         required: false
         type: boolean
@@ -33,11 +33,11 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - run: ${{ matrix.install }}
-        if: runner.os != 'Windows' || ( runner.os == 'Windows' && inputs.run_on_windows == true )
+        if: matrix.install != '' && ( runner.os != 'Windows' || ( runner.os == 'Windows' && inputs.run_on_windows == true ) )
         env:
           DEBIAN_FRONTEND: noninteractive
         name: Install additional dependencies
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         if: runner.os != 'Windows' || ( runner.os == 'Windows' && inputs.run_on_windows == true )
         name: Checkout the repository
         with:
@@ -60,7 +60,11 @@ jobs:
         name: Install rust toolchain
         with:
           toolchain: stable
-      - run: cargo build --release
+      - run: rustup target add "${{ matrix.target }}"
+        if: runner.os != 'Windows' || ( runner.os == 'Windows' && inputs.run_on_windows
+          == true )
+        name: Add the rust compilation target
+      - run: cargo build --release --target="${{ matrix.target }}"
         if: runner.os != 'Windows' || ( runner.os == 'Windows' && inputs.run_on_windows
           == true )
         name: Build release version
@@ -77,7 +81,7 @@ jobs:
           TARGET: ${{ matrix.target }}
           EXTENSION: ${{ matrix.suffix }}
           REPOSITORY_NAME: ${{ steps.get_repository_name.outputs.REPOSITORY_NAME }}
-        run: mv "./target/release/$REPOSITORY_NAME$EXTENSION" "./$REPOSITORY_NAME-$TARGET$EXTENSION"
+        run: mv "./target/$TARGET/release/$REPOSITORY_NAME$EXTENSION" "./$REPOSITORY_NAME-$TARGET$EXTENSION"
         shell: bash
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: runner.os != 'Windows' || ( runner.os == 'Windows' && inputs.run_on_windows
@@ -118,7 +122,7 @@ jobs:
       CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
       VER: ${{ inputs.current_version }}
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         name: Checkout the repository
         with:
           ref: v${{ inputs.current_version }}
@@ -249,15 +253,14 @@ jobs:
   cargo-publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         name: Checkout the repository
         with:
           ref: v${{ inputs.current_version }}
       - name: Generate release
         run: |
           if [ -n "$CARGO_TOKEN" ] ; then
-            cargo login "$CARGO_TOKEN"
-            cargo publish
+            cargo publish --token "$CARGO_TOKEN"
           fi
         env:
           CARGO_TOKEN: ${{ secrets.cargo_token }}

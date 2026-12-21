@@ -33,7 +33,7 @@ jobs:
     env:
       VER: ${{ inputs.current_version }}
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         name: Checkout the repository
         with:
           ref: v${{ inputs.current_version }}
@@ -52,7 +52,8 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           path: bins
-          pattern: built-bins
+          pattern: bins-*
+          merge-multiple: true
         name: Retrieve assets
       - uses: cargo-bins/cargo-binstall@4d49f1d1ac88532b821c23d8f99c7ead3753d536 # v1.29.0
         name: Install cargo binstall
@@ -70,7 +71,7 @@ jobs:
             echo "## Hashes"
             echo ""
             (
-              cd ./bins/built-bins
+              cd ./bins
               for file in *; do
                 if [[ -f "$file" ]]; then
                   echo " * $( sha256sum "$file" )"
@@ -93,7 +94,7 @@ jobs:
           bodyFile: CHANGELOG.md
           name: Release v${{ inputs.current_version }}
           tag: v${{ inputs.current_version }}
-          artifacts: ./bins/**/*
+          artifacts: ./bins/*
   generate-formula:
     name: Generate Homebrew Formula
     runs-on: ubuntu-latest
@@ -110,15 +111,14 @@ jobs:
   cargo-publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         name: Checkout the repository
         with:
           ref: v${{ inputs.current_version }}
       - name: Generate release
         run: |
           if [ -n "$CARGO_TOKEN" ] ; then
-            cargo login "$CARGO_TOKEN"
-            cargo publish
+            cargo publish --token "$CARGO_TOKEN"
           fi
         env:
           CARGO_TOKEN: ${{ secrets.cargo_token }}

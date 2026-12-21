@@ -24,14 +24,14 @@ jobs:
     steps:
       - name: Checkout
         if: ${{ inputs.current_version != '' }}
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           lfs: true
           ref: v${{ inputs.current_version }}
           submodules: recursive
       - name: Checkout
         if: ${{ inputs.current_version == '' }}
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           lfs: true
           submodules: recursive
@@ -119,8 +119,8 @@ jobs:
           GPG_PASSPHRASE: ${{ secrets.gpg_passphrase }}
         with:
           set: |
-            docker.cache-from=type=gha
-            docker.cache-to=type=gha,mode=max
+            bins*.cache-from=type=gha
+            bins*.cache-to=type=gha,mode=max
             bins*.args.VER=${{ inputs.current_version }}
           push: true
           files: |
@@ -137,8 +137,8 @@ jobs:
           GPG_PASSPHRASE: ${{ secrets.gpg_passphrase }}
         with:
           set: |
-            docker.cache-from=type=gha
-            docker.cache-to=type=gha,mode=max
+            bins*.cache-from=type=gha
+            bins*.cache-to=type=gha,mode=max
             bins*.args.VER=${{ inputs.current_version }}
           push: true
           files: |
