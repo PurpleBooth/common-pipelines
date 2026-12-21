@@ -2,6 +2,17 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## v0.16.10 - 2026-12-21
+#### Bug Fixes
+- (**ci**) install unzip on windows runners - (dba309b) - Billie
+- (**ci**) install actionlint from its release script - (102a877) - Billie
+#### Documentation
+- (**markdown-check**) reformat docs to pandoc canonical form - (15e6659) - Billie
+#### Continuous Integration
+- swap cargo audit for cargo deny - (00a3e4c) - Billie Thompson
+
+- - -
+
 ## v0.16.9 - 2026-12-21
 #### Bug Fixes
 - (**ci**) apply the pipeline review fixes - (41bdeae) - Billie
