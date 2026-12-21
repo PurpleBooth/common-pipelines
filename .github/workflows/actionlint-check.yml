@@ -13,10 +13,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: Install actionlint and shellcheck
+      - name: Install shellcheck
         uses: taiki-e/install-action@83254c543806f3224380bf1001d6fac8feaf2d0b # v2
         with:
-          tool: actionlint,shellcheck
+          tool: shellcheck
+      - name: Install actionlint
+        # install-action has no actionlint manifest; this is actionlint's own
+        # recommended install script, pinned to the v1.7.12 tag.
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          bash <(curl --silent --location 'https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash') 1.7.12 "$HOME/.local/bin"
+        shell: bash
       - name: Run actionlint
         run: actionlint -color
         shell: bash
