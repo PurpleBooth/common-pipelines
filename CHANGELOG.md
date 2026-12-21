@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## v0.17.0 - 2026-12-21
+#### Features
+- (**security-audit**) check licenses when a deny.toml exists - (e701894) - Billie Thompson
+
+- - -
+
 ## v0.16.10 - 2026-12-21
 #### Bug Fixes
 - (**ci**) install unzip on windows runners - (dba309b) - Billie
