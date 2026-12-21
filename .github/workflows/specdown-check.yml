@@ -41,6 +41,12 @@ jobs:
       id: set-up-homebrew
       if: runner.os != 'Windows'
       uses: Homebrew/actions/setup-homebrew@082c94ee19e776205cfa8e43802917d1425e2fe7 # main
+    - name: Install unzip
+      # windows-latest runner images no longer ship unzip, which install-action
+      # and cargo-binstall need to unpack .zip tool archives.
+      if: runner.os == 'Windows'
+      shell: pwsh
+      run: choco install unzip --no-progress --yes
     - uses: taiki-e/install-action@83254c543806f3224380bf1001d6fac8feaf2d0b # v2
       name: Install cargo binstall
       with:
