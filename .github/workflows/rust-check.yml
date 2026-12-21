@@ -276,10 +276,22 @@ jobs:
       name: Setup the stable rust toolchain
       with:
         toolchain: stable
+    - name: Pick the cargo deny command for this repository
+      shell: bash
+      run: |
+        if [ -f "deny.toml" ]; then
+          echo "command=check" >> "$GITHUB_OUTPUT"
+        else
+          # No deny.toml: run the advisories/bans/sources trio only, a full
+          # check would fail on licenses because the default allow list is
+          # empty.
+          echo "command=check advisories bans sources" >> "$GITHUB_OUTPUT"
+        fi
+      id: deny_command
     - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
       name: Check cargo packages with cargo deny
       with:
-        command: check advisories bans sources
+        command: ${{ steps.deny_command.outputs.command }}
       
   security-audit-minimal:
     if: inputs.run_minimal_version_check == true
@@ -310,10 +322,22 @@ jobs:
       name: Initialize cargo if needed
     - run: cargo update -Z minimal-versions
       name: Install the oldest possible versions of dependencies
+    - name: Pick the cargo deny command for this repository
+      shell: bash
+      run: |
+        if [ -f "deny.toml" ]; then
+          echo "command=check" >> "$GITHUB_OUTPUT"
+        else
+          # No deny.toml: run the advisories/bans/sources trio only, a full
+          # check would fail on licenses because the default allow list is
+          # empty.
+          echo "command=check advisories bans sources" >> "$GITHUB_OUTPUT"
+        fi
+      id: deny_command
     - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
       name: Check cargo packages with cargo deny
       with:
-        command: check advisories bans sources
+        command: ${{ steps.deny_command.outputs.command }}
   bench:
     runs-on: ${{ matrix.os }}
     strategy:
